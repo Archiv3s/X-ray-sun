@@ -1,7 +1,7 @@
 id = "xray"
 name = "X-Ray"
-version = "0.1.0"
-description = "X-Ray: hides every block that is not an ore from the terrain mesh so ores stand out. Press X to toggle."
+version = "0.2.0"
+description = "X-Ray: hides every block that is not an enabled ore and draws block outlines around visible ores. Press X to toggle; ore toggles in Options > Mods."
 authors = ["Pump Ghost"]
 api = "0.2"
 side = "client"
