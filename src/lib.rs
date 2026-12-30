@@ -10,10 +10,10 @@ use std::sync::atomic::{AtomicBool, AtomicU32, Ordering};
 use std::sync::{Arc, OnceLock, RwLock};
 
 use mod_api::{
-    AddSectionGeometryEvent, BlockMetadata, BlockState, CellVisibility, ClientHost,
-    ClientTickPreEvent, HostBlockStates, Hooks, InputKeyEvent, KeyAction, Registrar,
-    RegistrationContext, SectionCell, SectionGeometry, SectionGeometryContext, SectionQuad,
-    SectionVisibility, SectionVisibilityEvent, SettingKey, SettingSpec,
+    AddSectionGeometryEvent, BlockState, CellVisibility, ClientHost, ClientTickPreEvent,
+    HostBlockStates, Hooks, InputKeyEvent, KeyAction, Registrar, RegistrationContext,
+    SectionCell, SectionGeometry, SectionGeometryContext, SectionQuad, SectionVisibility,
+    SectionVisibilityEvent, SettingKey, SettingSpec,
 };
 
 /// Ore groups: setting key, label, and the block ids each one controls.
@@ -187,11 +187,13 @@ impl SectionGeometry for OreOutlines {
         if enabled.is_empty() {
             return;
         }
-        let level = context.level();
         for y in 0..16 {
             for z in 0..16 {
                 for x in 0..16 {
-                    let state = level.block_state([origin[0] + x, origin[1] + y, origin[2] + z]);
+                    let state =
+                        context
+                            .level()
+                            .block_state([origin[0] + x, origin[1] + y, origin[2] + z]);
                     if !enabled.contains(&state) {
                         continue;
                     }
